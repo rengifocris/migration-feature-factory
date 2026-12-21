@@ -1,17 +1,22 @@
 # Migration Feature Factory
 
-Status: V0.5 autonomous gated migration defined
+A set of Python tools and a Codex workflow for moving a feature out of a legacy system while keeping its observable behaviour intact.
 
-Migration Feature Factory is a public-safe system for moving legacy features into
-new applications or services while preserving observable behavior and improving
-internal architecture.
+## Start with a login example
 
-The core rule:
+What should a customer see when their account is locked? Does a failed login still create an audit record? Those details can disappear when a team rewrites a service.
 
-> Legacy behavior is the contract. Architecture may improve internally.
-> Observable behavior changes require a separate approved story.
+The [sample migration](examples/fake-login-migration/migration-package-index.md) follows a fictional login flow from discovery to review. Its [test plan](examples/fake-login-migration/behavior-parity-plan.md) connects each behaviour to the check a team would need. The example uses synthetic data and describes planned tests.
 
-## Start Here
+## What you can try
+
+- Inspect the [feature discovery script](scripts/discover_features.py) to see how it identifies possible entry points for review.
+- Use the templates to capture existing behaviour, technical constraints and review decisions.
+- Review proposed changes with a human before accepting differences in behaviour.
+
+The repository documents a proposed workflow for automating more of the migration. The scripts and example below show the parts you can inspect today.
+
+## Documentation
 
 - [Repository Rules](AGENTS.md): durable working agreements for contributors
   and Codex agents.
